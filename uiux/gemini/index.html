@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최인서 - Portfolio</title>
+    <style>
+        /* 컬러 시스템 */
+        :root {
+            --primary-color: #311B92;   
+            --secondary-color: #7E57C2; 
+            --accent-color: #FFD600;    
+            --text-color: #333333;
+            --bg-color: #f0f2f5;
+        }
+
+        /* 부드러운 스크롤 효과 적용 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        /* 1. 첫 화면 (프로필 카드 섹션) */
+        .hero-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* 화면에 꽉 차게 설정 */
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(49, 27, 146, 0.15);
+            overflow: hidden;
+            width: 400px;
+            text-align: center;
+        }
+
+        .header-bg {
+            height: 130px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .profile-img-container {
+            margin-top: -65px;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            background-color: white;
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            object-fit: contain;
+            padding: 5px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .content {
+            padding: 20px 30px 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 15px 0 5px;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .role {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .slogan {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 25px 0;
+            padding: 18px 15px;
+            background-color: rgba(126, 87, 194, 0.08);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px 8px 8px 4px;
+            word-break: keep-all;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #e6c100;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 214, 0, 0.4);
+        }
+
+        /* 2. 스크롤해서 내려가면 보이는 포트폴리오 섹션 */
+        .portfolio-section {
+            padding: 100px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .project-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .project-card p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="profile-card">
+            <div class="header-bg"></div>
+            <div class="profile-img-container">
+                <img src="profile.png" alt="최인서 프로필 이미지" class="profile-img" onerror="this.style.display='none'">
+            </div>
+            <div class="content">
+                <h1>최인서</h1>
+                <div class="role">Identity Profile</div>
+                <div class="slogan">
+                    "사용자의 시선에서 충분히 고민하고 실행하는 성숙한 열정"
+                </div>
+                <a href="#portfolio" class="btn">포트폴리오 보기 ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio-section">
+        <h2 class="section-title">My Projects</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <h3>프로젝트 제목 1</h3>
+                <p>여기에 첫 번째 프로젝트에 대한 간단한 설명을 적어주세요. 사용자의 시선에서 어떻게 고민했는지 적어주시면 좋습니다.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>프로젝트 제목 2</h3>
+                <p>여기에 두 번째 프로젝트에 대한 간단한 설명을 적어주세요. 어떤 기술이나 도구를 사용했는지 작성해 보세요.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>프로젝트 제목 3</h3>
+                <p>여기에 세 번째 프로젝트에 대한 간단한 설명을 적어주세요. 성숙한 열정을 담아 이뤄낸 성과를 자랑해 보세요.</p>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

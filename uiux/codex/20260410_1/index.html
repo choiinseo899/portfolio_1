@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI/UX Micro Portfolio</title>
+    <meta
+      name="description"
+      content="교과 프로젝트 경험, 동아리 활동, 독서 경험, 자격 취득, 수상 이력을 담은 반응형 마이크로 웹 포트폴리오"
+    />
+    <style>
+      @font-face {
+        font-family: "Pretendard";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Pretendard";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2")
+          format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Pretendard";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Paperlogy";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Paperlogy";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Paperlogy";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2")
+          format("woff2");
+        font-weight: 800;
+        font-display: swap;
+      }
+
+      :root {
+        --primary: #311b92;
+        --sub: #7e57c2;
+        --strong: #ffd600;
+        --dark: #060606;
+        --text: #171229;
+        --muted: #6f6788;
+        --light: #f4efff;
+        --panel: rgba(255, 255, 255, 0.92);
+        --line: rgba(49, 27, 146, 0.12);
+        --shadow: 0 24px 70px rgba(49, 27, 146, 0.18);
+        --radius-xl: 38px;
+        --radius-lg: 28px;
+        --radius-md: 22px;
+        --radius-sm: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        font-family: "Pretendard", sans-serif;
+        color: #ffffff;
+        background:
+          radial-gradient(circle at top left, rgba(126, 87, 194, 0.2), transparent 22%),
+          radial-gradient(circle at right top, rgba(255, 214, 0, 0.18), transparent 18%),
+          linear-gradient(180deg, #050505 0%, #090909 46%, #f4efff 46%, #f4efff 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 30px 30px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 80%);
+        opacity: 0.55;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page {
+        width: min(1260px, calc(100% - 28px));
+        margin: 0 auto;
+        padding: 14px 0 80px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 14px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 10px 14px 10px 18px;
+        margin-bottom: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        background: rgba(10, 10, 10, 0.82);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.26);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: grid;
+        gap: 2px;
+      }
+
+      .brand small,
+      .eyebrow,
+      .kicker,
+      .chip,
+      .cursor-label {
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .brand small,
+      .eyebrow {
+        color: var(--strong);
+        font-weight: 700;
+      }
+
+      .brand strong {
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.72);
+        transition:
+          color 0.25s ease,
+          background-color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        color: #050505;
+        background: var(--strong);
+        transform: translateY(-1px);
+      }
+
+      .talk-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #050505;
+        font-weight: 700;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .talk-btn:hover {
+        background: var(--strong);
+        transform: translateY(-2px);
+      }
+
+      .hero {
+        position: relative;
+        min-height: calc(100vh - 120px);
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: end;
+        padding: 26px 0 54px;
+      }
+
+      .hero-copy {
+        display: grid;
+        align-content: end;
+        gap: 20px;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: "Paperlogy", sans-serif;
+        font-size: clamp(4.4rem, 12vw, 10.8rem);
+        font-weight: 400;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        word-break: keep-all;
+      }
+
+      .hero-title span {
+        display: block;
+      }
+
+      .hero-subgrid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 18px;
+        align-items: end;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        width: fit-content;
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .hero-badge::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--strong);
+        box-shadow: 0 0 18px rgba(255, 214, 0, 0.6);
+      }
+
+      .hero-text {
+        margin: 0;
+        max-width: 34ch;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 1.05rem;
+        line-height: 1.85;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 6px;
+      }
+
+      .pill-btn,
+      .outline-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 0 24px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .pill-btn {
+        background: #ffffff;
+        color: #050505;
+      }
+
+      .pill-btn:hover,
+      .outline-btn:hover {
+        background: var(--strong);
+        color: #050505;
+        transform: translateY(-2px);
+      }
+
+      .outline-btn {
+        border-color: rgba(255, 255, 255, 0.18);
+        background: transparent;
+        color: #ffffff;
+      }
+
+      .hero-visual {
+        display: grid;
+        justify-items: end;
+        align-self: center;
+      }
+
+      .hero-card {
+        width: min(100%, 370px);
+        aspect-ratio: 0.82;
+        padding: 18px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 28px 56px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(14px);
+      }
+
+      .hero-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 18px;
+        background: #ffffff;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .hero-stat {
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .hero-stat strong {
+        display: block;
+        margin-bottom: 6px;
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.7rem;
+        color: #ffffff;
+      }
+
+      .hero-stat span {
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.6;
+        font-size: 0.94rem;
+      }
+
+      .section {
+        position: relative;
+        padding-top: 110px;
+      }
+
+      .section.dark {
+        color: #ffffff;
+      }
+
+      .section.light {
+        color: var(--text);
+      }
+
+      .section-head {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        max-width: 18ch;
+        font-family: "Paperlogy", sans-serif;
+        font-size: clamp(2.2rem, 5vw, 5rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        word-break: keep-all;
+        text-wrap: pretty;
+      }
+
+      .section.dark .section-head h2 {
+        color: #ffffff;
+      }
+
+      .section-intro {
+        max-width: 62ch;
+        margin: 0;
+        font-size: 1.02rem;
+        line-height: 1.9;
+      }
+
+      .section.dark .section-intro {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .section.light .section-intro {
+        color: var(--muted);
+      }
+
+      .career-showcase {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .swap-card {
+        position: relative;
+        min-height: 640px;
+        overflow: hidden;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 26px 54px rgba(0, 0, 0, 0.28);
+        cursor: none;
+      }
+
+      .swap-media,
+      .swap-media-hover,
+      .swap-shade {
+        position: absolute;
+        inset: 0;
+      }
+
+      .swap-media img,
+      .swap-media-hover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .swap-media-hover {
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .swap-card:hover .swap-media-hover {
+        opacity: 1;
+      }
+
+      .swap-shade {
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.25) 54%, rgba(0, 0, 0, 0.88) 100%);
+      }
+
+      .swap-content {
+        position: absolute;
+        inset: auto 0 0 0;
+        z-index: 2;
+        padding: 28px 24px 24px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .kicker {
+        color: var(--strong);
+        font-weight: 700;
+      }
+
+      .swap-content h3 {
+        margin: 0;
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.55rem;
+        line-height: 1.3;
+      }
+
+      .swap-content p,
+      .swap-content li {
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 0.98rem;
+        line-height: 1.85;
+      }
+
+      .swap-content ul,
+      .swap-content ol {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .swap-content li + li {
+        margin-top: 4px;
+      }
+
+      .cursor-bubble {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 120;
+        width: 92px;
+        height: 92px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 214, 0, 0.92);
+        color: #050505;
+        font-weight: 800;
+        pointer-events: none;
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 0.18s ease;
+        box-shadow: 0 18px 40px rgba(255, 214, 0, 0.22);
+      }
+
+      .cursor-bubble.visible {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .project-shell {
+        padding: 42px 38px;
+        border-radius: 36px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(49, 27, 146, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .project-card {
+        padding: 28px 24px;
+        min-height: 290px;
+        border-radius: 24px;
+        border: 1px solid rgba(49, 27, 146, 0.1);
+        background: #ffffff;
+        box-shadow: 0 14px 34px rgba(49, 27, 146, 0.08);
+        transition:
+          background-color 0.28s ease,
+          color 0.28s ease,
+          transform 0.28s ease,
+          box-shadow 0.28s ease,
+          border-color 0.28s ease;
+      }
+
+      .project-card.featured {
+        grid-column: span 2;
+        background:
+          linear-gradient(135deg, rgba(49, 27, 146, 0.98), rgba(126, 87, 194, 0.92));
+        color: #ffffff;
+      }
+
+      .project-card:not(.featured):hover {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: rgba(255, 214, 0, 0.24);
+        box-shadow: 0 24px 54px rgba(49, 27, 146, 0.22);
+        transform: translateY(-6px);
+      }
+
+      .project-card h3 {
+        margin: 0 0 14px;
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.35rem;
+        line-height: 1.35;
+      }
+
+      .project-card p {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.82;
+        color: var(--muted);
+      }
+
+      .project-card.featured p {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .project-card:not(.featured):hover p {
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .project-card:not(.featured):hover h3,
+      .project-card:not(.featured):hover .chip,
+      .project-card:not(.featured):hover .project-type {
+        color: var(--strong);
+      }
+
+      .project-type {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: var(--sub);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .project-card.featured .project-type {
+        color: var(--strong);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: rgba(49, 27, 146, 0.08);
+        color: var(--primary);
+        font-weight: 700;
+        transition:
+          background-color 0.28s ease,
+          color 0.28s ease;
+      }
+
+      .project-card.featured .chip {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .project-card:not(.featured):hover .chip {
+        background: rgba(255, 214, 0, 0.16);
+      }
+
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 0.95fr;
+        gap: 18px;
+      }
+
+      .contact-copy,
+      .contact-panel {
+        padding: 34px 30px;
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow: 0 18px 44px rgba(49, 27, 146, 0.08);
+        border: 1px solid rgba(49, 27, 146, 0.08);
+      }
+
+      .contact-copy {
+        color: var(--text);
+      }
+
+      .contact-copy h2 {
+        max-width: 14ch;
+        font-family: "Paperlogy", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+
+      .contact-copy p:last-child {
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .contact-panel {
+        display: grid;
+        gap: 18px;
+        color: var(--text);
+      }
+
+      .contact-item {
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(49, 27, 146, 0.1);
+      }
+
+      .contact-item:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .contact-item .label {
+        color: var(--sub);
+        font-weight: 700;
+      }
+
+      .contact-item strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 34px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(49, 27, 146, 0.12);
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.75s ease,
+          transform 0.75s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1080px) {
+        .hero,
+        .contact-wrap,
+        .career-showcase {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          justify-items: start;
+        }
+
+        .project-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .project-card.featured {
+          grid-column: auto;
+        }
+
+        .hero-title,
+        .section-head h2,
+        .contact-copy h2 {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        body {
+          background:
+            linear-gradient(180deg, #050505 0%, #090909 38%, #f4efff 38%, #f4efff 100%);
+        }
+
+        .page {
+          width: min(100% - 18px, 1260px);
+          padding-top: 10px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+          border-radius: 28px;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 16px 0 30px;
+        }
+
+        .hero-subgrid,
+        .hero-stats,
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-card {
+          width: min(100%, 320px);
+        }
+
+        .section {
+          padding-top: 72px;
+        }
+
+        .project-shell,
+        .contact-copy,
+        .contact-panel,
+        .swap-content {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .project-shell {
+          padding-top: 30px;
+          padding-bottom: 30px;
+        }
+
+        .swap-card {
+          min-height: 560px;
+        }
+
+        .footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor-bubble" id="cursorBubble">
+      <span class="cursor-label">Swap View</span>
+    </div>
+
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#profile">
+          <small>Micro Portfolio</small>
+          <strong>Visual UI/UX Archive</strong>
+        </a>
+
+        <nav class="nav" aria-label="섹션 이동">
+          <a href="#profile">Profile</a>
+          <a href="#career-awards">Career & Awards</a>
+          <a href="#project-list">Project List</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="talk-btn" href="#contact">LET'S TALK</a>
+      </header>
+
+      <main>
+        <section class="hero reveal" id="profile">
+          <div class="hero-copy">
+            <span class="hero-badge">Mature Passion for Better Experience</span>
+
+            <h1 class="hero-title">
+              <span>User.</span>
+              <span>Focused.</span>
+              <span>Portfolio.</span>
+            </h1>
+
+            <div class="hero-subgrid">
+              <div>
+                <p class="hero-text">
+                  사용자의 시선에서 충분히 고민하고 설명하는 성숙한 열정을
+                  바탕으로, 그래픽 디자인과 UI/UX 사고를 함께 담아낸 마이크로
+                  포트폴리오입니다.
+                </p>
+
+                <div class="hero-actions">
+                  <a class="pill-btn" href="#project-list">VIEW PROJECT LIST</a>
+                  <a class="outline-btn" href="#career-awards">VIEW CAREER & AWARDS</a>
+                </div>
+              </div>
+
+              <div class="hero-stats">
+                <article class="hero-stat">
+                  <strong>7+</strong>
+                  <span>프로젝트 및 활동 경험</span>
+                </article>
+                <article class="hero-stat">
+                  <strong>2</strong>
+                  <span>영어 교과우수상 수상</span>
+                </article>
+                <article class="hero-stat">
+                  <strong>2</strong>
+                  <span>자격 분야 보유</span>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-card">
+              <img
+                src="file:///C:/Users/Mirim/Downloads/my-notion-face-portrait%20(1).jpg"
+                alt="프로필 이미지"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="section dark reveal" id="career-awards">
+          <div class="section-head">
+            <p class="eyebrow">Career & Awards</p>
+            <h2>We Are Proud</h2>
+            <p class="section-intro">
+              교과 프로젝트, 동아리 활동, 독서 경험, 자격 취득, 수상 이력을
+              레퍼런스처럼 이미지 중심으로 재구성한 영역입니다. 이미지에 마우스를
+              올리면 다른 작업 이미지로 바뀌고, 커서도 함께 반응합니다.
+            </p>
+          </div>
+
+          <div class="career-showcase">
+            <article class="swap-card" data-cursor="COURSE">
+              <div class="swap-media">
+                <img
+                  src="file:///C:/Users/Mirim/Downloads/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C.jpg"
+                  alt="애플 에어드랍 GUI 컴포넌트 참고 이미지"
+                />
+              </div>
+              <div class="swap-media-hover">
+                <img
+                  src="file:///C:/Users/Mirim/Downloads/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20(2).jpg"
+                  alt="픽토그램 참고 이미지"
+                />
+              </div>
+              <div class="swap-shade"></div>
+              <div class="swap-content">
+                <span class="kicker">Course Project</span>
+                <h3>교과 프로젝트 경험</h3>
+                <ol>
+                  <li>포토샵 아트워크 제작</li>
+                  <li>숏폼 광고 촬영 및 제작</li>
+                  <li>애플 에어드랍 GUI 컴포넌트 제작</li>
+                  <li>패턴디자인 제작</li>
+                  <li>픽토그램 제작</li>
+                </ol>
+              </div>
+            </article>
+
+            <article class="swap-card" data-cursor="CLUB">
+              <div class="swap-media">
+                <img
+                  src="file:///C:/Users/Mirim/Downloads/Favorite%20application%20in%20Highschool.jpg"
+                  alt="포토샵 앱 아이콘 이미지"
+                />
+              </div>
+              <div class="swap-media-hover">
+                <img
+                  src="file:///C:/Users/Mirim/Downloads/%ED%86%A0%EC%8A%A4%20on%20the%20App%C2%A0Store.jpg"
+                  alt="토스 앱 스토어 이미지"
+                />
+              </div>
+              <div class="swap-shade"></div>
+              <div class="swap-content">
+                <span class="kicker">Club & Reading</span>
+                <h3>동아리 활동 · 독서 경험</h3>
+                <ul>
+                  <li>커머셜 포토그래피: 사진 촬영, 사진 보정, 포스터 제작</li>
+                  <li>토스 UI/UX 분석 및 개선 디자인</li>
+                  <li>UX/UI, 어도비포토샵, 어도비 일러스트 등 디자인 관련 책 읽고 독서로 필기</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="swap-card" data-cursor="AWARD">
+              <div class="swap-media">
+                <img
+                  src="file:///C:/Users/Mirim/Downloads/Favourite%20Cameras_%20Canon%20Canonet%20G-III%20QL%2017%20-%20Film%20Advance.jpg"
+                  alt="필름 카메라 이미지"
+                />
+              </div>
+              <div class="swap-media-hover">
+                <img
+                  src="file:///C:/Users/Mirim/Downloads/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20(1).jpg"
+                  alt="헤드폰 이미지"
+                />
+              </div>
+              <div class="swap-shade"></div>
+              <div class="swap-content">
+                <span class="kicker">Certification & Award</span>
+                <h3>자격 취득 · 수상 이력</h3>
+                <ul>
+                  <li>ITQ (한글 A, 파워포인트 A, 엑셀 B)</li>
+                  <li>GTQ 1급</li>
+                  <li>영어 교과우수상 2개</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section light reveal" id="project-list">
+          <div class="project-shell">
+            <div class="section-head">
+              <p class="eyebrow">Project List</p>
+              <h2>Selected Works</h2>
+              <p class="section-intro">
+                브랜드 감각, 화면 구성력, 메시지 전달력, 사용자 관점을 기준으로
+                주요 프로젝트를 카드 형태로 정리했습니다. 일반 카드들은 마우스를
+                올리면 보라색 배경과 노란색 타이포로 반응합니다.
+              </p>
+            </div>
+
+            <div class="project-grid">
+              <article class="project-card featured">
+                <span class="project-type">Featured Project</span>
+                <h3>애플 에어드랍 GUI 컴포넌트 제작</h3>
+                <p>
+                  직관적인 전달 흐름과 브랜드 무드를 함께 고려하며 인터페이스
+                  컴포넌트를 설계한 작업입니다. 화면 구조와 정보 위계에 대한 이해가
+                  드러나는 대표 작업입니다.
+                </p>
+                <div class="chips">
+                  <span class="chip">GUI Component</span>
+                  <span class="chip">Layout</span>
+                  <span class="chip">Visual Hierarchy</span>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <span class="project-type">Course Project</span>
+                <h3>숏폼 광고 촬영 및 제작</h3>
+                <p>
+                  짧은 시간 안에 메시지가 분명하게 전달되도록 촬영 구성과 편집
+                  리듬을 설계했습니다.
+                </p>
+                <div class="chips">
+                  <span class="chip">Video</span>
+                  <span class="chip">Storytelling</span>
+                  <span class="chip">Editing</span>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <span class="project-type">Course Project</span>
+                <h3>포토샵 아트워크 제작</h3>
+                <p>
+                  이미지 합성과 색감 조절을 통해 한 장의 시각 결과물에 집중도를
+                  높이는 방법을 훈련했습니다.
+                </p>
+                <div class="chips">
+                  <span class="chip">Photoshop</span>
+                  <span class="chip">Artwork</span>
+                  <span class="chip">Color Sense</span>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <span class="project-type">Course Project</span>
+                <h3>패턴디자인 제작 · 픽토그램 제작</h3>
+                <p>
+                  반복 구조와 상징 요소를 정리하며 체계적인 시각 언어를 만드는
+                  조형 감각을 쌓았습니다.
+                </p>
+                <div class="chips">
+                  <span class="chip">Pattern</span>
+                  <span class="chip">Pictogram</span>
+                  <span class="chip">Graphic System</span>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <span class="project-type">Club Activity</span>
+                <h3>커머셜 포토그래피</h3>
+                <p>
+                  촬영, 후보정, 포스터 제작까지 이어지는 전체 흐름을 경험하며
+                  이미지가 매체로 확장되는 과정을 익혔습니다.
+                </p>
+                <div class="chips">
+                  <span class="chip">Photography</span>
+                  <span class="chip">Retouching</span>
+                  <span class="chip">Poster</span>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <span class="project-type">Club Activity</span>
+                <h3>토스 UI/UX 분석 및 개선 디자인</h3>
+                <p>
+                  실제 서비스 흐름을 분석하고 개선 아이디어를 제안하며 사용자
+                  관점에서 문제를 발견하는 연습을 진행했습니다.
+                </p>
+                <div class="chips">
+                  <span class="chip">UX Analysis</span>
+                  <span class="chip">Improvement</span>
+                  <span class="chip">Service Thinking</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section light reveal" id="contact">
+          <div class="contact-wrap">
+            <div class="contact-copy">
+              <p class="eyebrow">Contact</p>
+              <h2>Let’s Talk</h2>
+              <p>
+                현재 이 사이트는 소개형 마이크로 포트폴리오 구조까지 완성된
+                상태입니다. 제출용이나 배포용으로 바꿀 때는 아래 연락처만 실제
+                정보로 교체하면 자연스럽게 사용할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="contact-panel">
+              <div class="contact-item">
+                <span class="label">Email</span>
+                <strong>이메일 주소를 입력해 주세요</strong>
+              </div>
+              <div class="contact-item">
+                <span class="label">Instagram</span>
+                <strong>인스타그램 아이디를 입력해 주세요</strong>
+              </div>
+              <div class="contact-item">
+                <span class="label">Portfolio Keyword</span>
+                <strong>UI/UX · Graphic Design · Visual Storytelling</strong>
+              </div>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <span>Responsive Micro Portfolio Website</span>
+            <span>Primary #311B92 · Sub #7E57C2 · Strong #FFD600</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const sections = [...document.querySelectorAll("main section[id]")];
+      const navLinks = [...document.querySelectorAll(".nav a")];
+      const revealItems = document.querySelectorAll(".reveal");
+      const swapCards = document.querySelectorAll(".swap-card");
+      const cursorBubble = document.getElementById("cursorBubble");
+      const cursorLabel = cursorBubble.querySelector(".cursor-label");
+
+      const setActive = (id) => {
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+      };
+
+      const getCurrentSection = () => {
+        const focusLine = window.scrollY + window.innerHeight * 0.35;
+        let currentId = sections[0]?.id ?? "profile";
+
+        sections.forEach((section) => {
+          if (focusLine >= section.offsetTop) {
+            currentId = section.id;
+          }
+        });
+
+        return currentId;
+      };
+
+      const updateActiveOnScroll = () => {
+        setActive(getCurrentSection());
+      };
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+        },
+      );
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+
+      swapCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          cursorLabel.textContent = `${card.dataset.cursor} VIEW`;
+          cursorBubble.classList.add("visible");
+        });
+
+        card.addEventListener("mousemove", (event) => {
+          cursorBubble.style.left = `${event.clientX}px`;
+          cursorBubble.style.top = `${event.clientY}px`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          cursorBubble.classList.remove("visible");
+        });
+      });
+
+      window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+      window.addEventListener("resize", updateActiveOnScroll);
+      updateActiveOnScroll();
+    </script>
+  </body>
+</html>

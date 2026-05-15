@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI/UX Micro Portfolio</title>
+    <meta
+      name="description"
+      content="교과 프로젝트 경험, 동아리 활동, 독서 경험, 자격 취득, 수상 이력을 담은 반응형 마이크로 웹 포트폴리오"
+    />
+    <style>
+      @font-face {
+        font-family: "Pretendard";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Pretendard";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2")
+          format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Pretendard";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Paperlogy";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Paperlogy";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Paperlogy";
+        src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2")
+          format("woff2");
+        font-weight: 800;
+        font-display: swap;
+      }
+
+      :root {
+        --primary: #311b92;
+        --sub: #7e57c2;
+        --strong: #ffd600;
+        --bg: #f6f3ff;
+        --surface: rgba(255, 255, 255, 0.84);
+        --text: #171229;
+        --muted: #5f5878;
+        --line: rgba(49, 27, 146, 0.12);
+        --shadow: 0 24px 60px rgba(49, 27, 146, 0.15);
+        --radius-xl: 36px;
+        --radius-lg: 28px;
+        --radius-md: 22px;
+        --radius-sm: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        font-family: "Pretendard", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(126, 87, 194, 0.35), transparent 28%),
+          radial-gradient(circle at right top, rgba(255, 214, 0, 0.45), transparent 22%),
+          linear-gradient(180deg, #f7f4ff 0%, #efe9ff 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 85%);
+        opacity: 0.45;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1180px, calc(100% - 24px));
+        margin: 0 auto;
+        padding: 16px 0 72px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 12px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        border-radius: 999px;
+        box-shadow: 0 16px 40px rgba(49, 27, 146, 0.12);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: grid;
+        gap: 2px;
+      }
+
+      .brand small,
+      .eyebrow,
+      .chip,
+      .kicker,
+      .label {
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .brand small,
+      .eyebrow,
+      .label {
+        color: var(--sub);
+        font-weight: 700;
+      }
+
+      .brand strong {
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        border-radius: 999px;
+        color: var(--muted);
+        transition: 0.25s ease;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        background: rgba(126, 87, 194, 0.14);
+        color: var(--primary);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 24px;
+        padding: 36px;
+        overflow: hidden;
+        border-radius: 40px;
+        background:
+          linear-gradient(135deg, rgba(49, 27, 146, 0.92), rgba(126, 87, 194, 0.86));
+        box-shadow: var(--shadow);
+        color: #fff;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        opacity: 0.9;
+      }
+
+      .hero::before {
+        width: 280px;
+        height: 280px;
+        right: -80px;
+        top: -100px;
+        background: rgba(255, 214, 0, 0.28);
+      }
+
+      .hero::after {
+        width: 200px;
+        height: 200px;
+        left: -60px;
+        bottom: -70px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-copy,
+      .hero-visual {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow.light {
+        color: rgba(255, 214, 0, 0.96);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Paperlogy", sans-serif;
+      }
+
+      h1 {
+        max-width: 11.5ch;
+        font-size: clamp(2.5rem, 7vw, 5.2rem);
+        font-weight: 800;
+        line-height: 1.18;
+        text-wrap: balance;
+      }
+
+      h1 span {
+        color: var(--strong);
+      }
+
+      h2 {
+        max-width: 18ch;
+        font-size: clamp(1.95rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.28;
+        text-wrap: balance;
+      }
+
+      h3 {
+        margin-bottom: 16px;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
+      .hero-text,
+      .section-intro,
+      .card p,
+      .project-card p,
+      .contact-copy p {
+        margin: 0;
+        font-size: 1.04rem;
+        line-height: 1.92;
+      }
+
+      .hero-text {
+        max-width: 58ch;
+        margin-top: 18px;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .slogan-box {
+        margin-top: 24px;
+        padding: 18px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+      }
+
+      .slogan-box strong {
+        display: block;
+        margin-top: 8px;
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.18rem;
+        line-height: 1.7;
+        color: var(--strong);
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .hero-meta article,
+      .portrait-panel,
+      .floating-note,
+      .card,
+      .project-card,
+      .contact-panel {
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 44px rgba(36, 22, 102, 0.1);
+      }
+
+      .hero-meta article {
+        padding: 18px;
+        border-radius: var(--radius-sm);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .hero-meta strong {
+        display: block;
+        margin-bottom: 6px;
+        font-family: "Paperlogy", sans-serif;
+        font-size: 1.7rem;
+        color: #fff;
+      }
+
+      .hero-meta span {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+
+      .hero-visual {
+        display: grid;
+        align-content: center;
+        justify-items: end;
+        gap: 16px;
+      }
+
+      .portrait-panel {
+        width: min(100%, 420px);
+        padding: 18px;
+        border-radius: 34px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(241, 233, 255, 0.96));
+        transform: rotate(-4deg);
+      }
+
+      .portrait-panel img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 24px;
+      }
+
+      .floating-note {
+        width: min(86%, 320px);
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: rgba(255, 214, 0, 0.96);
+        color: var(--primary);
+        transform: translateX(-26px);
+      }
+
+      .floating-note p {
+        margin: 8px 0 0;
+        line-height: 1.85;
+        font-weight: 600;
+      }
+
+      .section {
+        padding-top: 84px;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .section-intro {
+        max-width: 62ch;
+        color: var(--muted);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card,
+      .project-card,
+      .contact-panel {
+        padding: 30px 28px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(12px);
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      .card p,
+      .project-card p {
+        color: var(--muted);
+      }
+
+      .card ol,
+      .card ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 2.02;
+      }
+
+      .card li + li {
+        margin-top: 6px;
+      }
+
+      .card.wide {
+        grid-column: 1 / -1;
+      }
+
+      .highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 214, 0, 0.18);
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .project-card {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        min-height: 270px;
+      }
+
+      .project-card.featured {
+        grid-column: span 2;
+        background:
+          linear-gradient(135deg, rgba(49, 27, 146, 0.95), rgba(126, 87, 194, 0.88));
+        color: #fff;
+      }
+
+      .project-card.featured p,
+      .project-card.featured .chip {
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .kicker {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: var(--sub);
+        font-weight: 700;
+      }
+
+      .project-card.featured .kicker {
+        color: var(--strong);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: rgba(49, 27, 146, 0.08);
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .project-card.featured .chip {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 0.95fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .contact-panel {
+        display: grid;
+        gap: 18px;
+        background: rgba(255, 255, 255, 0.86);
+      }
+
+      .contact-item {
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(49, 27, 146, 0.1);
+      }
+
+      .contact-item:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .contact-item strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 44px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(49, 27, 146, 0.12);
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .contact-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          justify-items: start;
+        }
+
+        .cards,
+        .project-grid,
+        .hero-meta {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .project-card.featured {
+          grid-column: auto;
+        }
+
+        h1,
+        h2 {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(100% - 18px, 1180px);
+          padding-top: 10px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+          border-radius: 26px;
+        }
+
+        .hero {
+          padding: 24px 20px;
+          border-radius: 30px;
+        }
+
+        .cards,
+        .project-grid,
+        .hero-meta {
+          grid-template-columns: 1fr;
+        }
+
+        .portrait-panel {
+          transform: rotate(0deg);
+        }
+
+        .floating-note {
+          width: 100%;
+          transform: none;
+        }
+
+        .section {
+          padding-top: 66px;
+        }
+
+        .section-head {
+          gap: 12px;
+          margin-bottom: 24px;
+        }
+
+        .footer {
+          flex-direction: column;
+        }
+
+        .hero-text,
+        .section-intro,
+        .card p,
+        .project-card p,
+        .contact-copy p,
+        .card ol,
+        .card ul {
+          font-size: 1rem;
+          line-height: 1.88;
+        }
+
+        .card,
+        .project-card,
+        .contact-panel {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#profile">
+          <small>Micro Portfolio</small>
+          <strong>Visual UI/UX Archive</strong>
+        </a>
+        <nav class="nav" aria-label="섹션 이동">
+          <a href="#profile">Profile</a>
+          <a href="#career-awards">Career & Awards</a>
+          <a href="#project-list">Project List</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero reveal" id="profile">
+          <div class="hero-copy">
+            <p class="eyebrow light">Profile</p>
+            <h1>
+              사용자의 시선에서 충분히 고민하고
+              <span>설명하는 성숙한 열정</span>
+            </h1>
+            <p class="hero-text">
+              그래픽 디자인, 광고 제작, UI/UX 분석, 사진 촬영과 보정까지 다양한
+              경험을 바탕으로 시각적으로 매력적이면서도 흐름이 잘 읽히는
+              결과물을 만들어가고 있습니다.
+            </p>
+
+            <div class="slogan-box">
+              <span class="label">Slogan</span>
+              <strong>사용자의 시선에서 충분히 고민하고 설명하는 성숙한 열정</strong>
+            </div>
+
+            <div class="hero-meta">
+              <article>
+                <strong>7+</strong>
+                <span>프로젝트 및 활동 경험</span>
+              </article>
+              <article>
+                <strong>2</strong>
+                <span>영어 교과우수상 수상</span>
+              </article>
+              <article>
+                <strong>2</strong>
+                <span>자격 분야 보유</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-panel">
+              <img src="./assets/profile.jpg" alt="프로필 이미지" />
+            </div>
+            <div class="floating-note">
+              <span class="label">Focus</span>
+              <p>
+                보기 좋은 화면을 넘어서 왜 이렇게 보여야 하는지 설명할 수 있는
+                디자인을 지향합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal" id="career-awards">
+          <div class="section-head">
+            <p class="eyebrow">Career & Awards</p>
+            <h2>학업, 활동, 자격, 수상을 하나의 포트폴리오 흐름으로 정리했습니다</h2>
+            <p class="section-intro">
+              교과 프로젝트부터 동아리 활동, 독서 기록, 자격 취득, 수상 이력까지
+              지금까지 쌓아온 과정이 한 흐름으로 읽히도록 정리한 영역입니다.
+            </p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="kicker">Course Project</p>
+              <h3>교과 프로젝트 경험</h3>
+              <ol>
+                <li>포토샵 아트워크 제작</li>
+                <li>숏폼 광고 촬영 및 제작</li>
+                <li>애플 에어드랍 GUI 컴포넌트 제작</li>
+                <li>패턴디자인 제작</li>
+                <li>픽토그램 제작</li>
+              </ol>
+            </article>
+
+            <article class="card">
+              <p class="kicker">Club Activity</p>
+              <h3>동아리 활동</h3>
+              <ol>
+                <li>커머셜 포토그래피: 사진 촬영, 사진 보정, 포스터 제작</li>
+                <li>토스 UI/UX 분석 및 개선 디자인</li>
+              </ol>
+            </article>
+
+            <article class="card">
+              <p class="kicker">Reading Archive</p>
+              <h3>독서 경험</h3>
+              <p>
+                UX/UI, 어도비 포토샵, 어도비 일러스트 등 디자인 관련 도서를
+                읽고 독서 필기를 하며 도구 이해와 디자인 사고를 함께 넓혔습니다.
+              </p>
+              <div class="highlight">꾸준한 기록형 학습</div>
+            </article>
+
+            <article class="card">
+              <p class="kicker">Certification</p>
+              <h3>자격 취득</h3>
+              <ul>
+                <li>ITQ: 한글 A, 파워포인트 A, 엑셀 B</li>
+                <li>GTQ 1급</li>
+              </ul>
+              <div class="highlight">기초 툴 활용 역량 증명</div>
+            </article>
+
+            <article class="card wide">
+              <p class="kicker">Award</p>
+              <h3>수상 이력 및 교내 성장 포인트</h3>
+              <p>
+                영어 교과우수상 2개를 수상하며 학업 성실성과 꾸준함을 보여주었고,
+                이러한 태도는 디자인 프로젝트에서도 끝까지 완성도를 끌어올리는
+                힘이 되고 있습니다.
+              </p>
+              <div class="highlight">영어 교과우수상 2회 수상</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section reveal" id="project-list">
+          <div class="section-head">
+            <p class="eyebrow">Project List</p>
+            <h2>시각 결과물과 UI/UX 사고가 함께 드러나는 대표 작업들</h2>
+            <p class="section-intro">
+              브랜드 감각, 메시지 전달력, 화면 구성력, 문제 해결 관점을 기준으로
+              주요 경험을 프로젝트 카드 형태로 재구성했습니다.
+            </p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card featured">
+              <p class="kicker">Featured Project</p>
+              <h3>애플 에어드랍 GUI 컴포넌트 제작</h3>
+              <p>
+                직관적인 전달 흐름과 브랜드 무드를 모두 고려하며 인터페이스
+                컴포넌트를 설계한 작업입니다. 화면 구조와 정보 위계에 대한
+                이해를 보여주는 대표 경험입니다.
+              </p>
+              <div class="chips">
+                <span class="chip">GUI Component</span>
+                <span class="chip">Layout</span>
+                <span class="chip">Visual Hierarchy</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <p class="kicker">Course Project</p>
+              <h3>숏폼 광고 촬영 및 제작</h3>
+              <p>
+                짧은 시간 안에 메시지가 분명하게 전달되도록 촬영 구성과 편집
+                리듬을 설계했습니다.
+              </p>
+              <div class="chips">
+                <span class="chip">Video</span>
+                <span class="chip">Storytelling</span>
+                <span class="chip">Editing</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <p class="kicker">Course Project</p>
+              <h3>포토샵 아트워크 제작</h3>
+              <p>
+                이미지 합성과 색감 조절을 통해 한 장의 시각 결과물에 집중도를
+                높이는 방법을 훈련했습니다.
+              </p>
+              <div class="chips">
+                <span class="chip">Photoshop</span>
+                <span class="chip">Artwork</span>
+                <span class="chip">Color Sense</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <p class="kicker">Course Project</p>
+              <h3>패턴디자인 제작 · 픽토그램 제작</h3>
+              <p>
+                반복 구조와 상징 요소를 정리하며 체계적인 시각 언어를 만드는
+                조형 감각을 쌓았습니다.
+              </p>
+              <div class="chips">
+                <span class="chip">Pattern</span>
+                <span class="chip">Pictogram</span>
+                <span class="chip">Graphic System</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <p class="kicker">Club Activity</p>
+              <h3>커머셜 포토그래피</h3>
+              <p>
+                촬영, 후보정, 포스터 제작까지 이어지는 전체 흐름을 경험하며
+                이미지가 매체로 확장되는 과정을 익혔습니다.
+              </p>
+              <div class="chips">
+                <span class="chip">Photography</span>
+                <span class="chip">Retouching</span>
+                <span class="chip">Poster</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <p class="kicker">Club Activity</p>
+              <h3>토스 UI/UX 분석 및 개선 디자인</h3>
+              <p>
+                실제 서비스 흐름을 분석하고 개선 아이디어를 제안하며 사용자
+                관점에서 문제를 발견하는 연습을 진행했습니다.
+              </p>
+              <div class="chips">
+                <span class="chip">UX Analysis</span>
+                <span class="chip">Improvement</span>
+                <span class="chip">Service Thinking</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section reveal" id="contact">
+          <div class="contact-wrap">
+            <div class="contact-copy">
+              <p class="eyebrow">Contact</p>
+              <h2>다음 작업과 연결될 수 있도록 포트폴리오의 끝을 열어두었습니다</h2>
+              <p>
+                이 사이트는 소개형 마이크로 포트폴리오 구조로 제작했습니다.
+                실제 제출이나 배포용으로 사용할 때는 아래 연락처 영역만 본인
+                정보로 바꾸면 자연스럽게 연결됩니다.
+              </p>
+            </div>
+
+            <div class="contact-panel">
+              <div class="contact-item">
+                <span class="label">Email</span>
+                <strong>이메일 주소를 입력해 주세요</strong>
+              </div>
+              <div class="contact-item">
+                <span class="label">Instagram</span>
+                <strong>인스타그램 아이디를 입력해 주세요</strong>
+              </div>
+              <div class="contact-item">
+                <span class="label">Portfolio Keyword</span>
+                <strong>UI/UX · Graphic Design · Visual Storytelling</strong>
+              </div>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <span>Responsive Micro Portfolio Website</span>
+            <span>Primary #311B92 · Sub #7E57C2 · Strong #FFD600</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".nav a");
+      const revealItems = document.querySelectorAll(".reveal");
+
+      const setActive = (id) => {
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+      };
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        },
+        {
+          rootMargin: "-35% 0px -45% 0px",
+          threshold: 0.15,
+        },
+      );
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+        },
+      );
+
+      sections.forEach((section) => sectionObserver.observe(section));
+      revealItems.forEach((item) => revealObserver.observe(item));
+      setActive("profile");
+    </script>
+  </body>
+</html>
